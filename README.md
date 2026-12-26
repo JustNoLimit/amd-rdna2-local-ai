@@ -54,10 +54,11 @@ What we checked, and where:
 | TheRock nightly `rocm[libraries]` for `gfx103X-all` | yes | **yes** (gfx1030–gfx1036) | checked in `7.13.0a20260515` on our machine |
 | Ollama (ROCm backend) | RX 6800 / 6900 listed | via override | [Ollama GPU docs](https://docs.ollama.com/gpu) |
 | Ollama v0.40.26 bundled ROCm 7.2 rocBLAS | yes | **no**: without the override Ollama drops the GPU from ROCm | checked on our machine |
+| Fedora ROCm packages | yes | **yes** (native gfx1031 build) | community report, **not verified by us** (see 6) |
 | Vulkan (Mesa RADV) | yes | yes | works on our machine |
 
 Notes:
-- The TheRock `gfx103X-all` packages are nightly builds, not a supported release. When we read the index (26 Dec 2026), the newest build was `7.14.0a20260612`.
+- The TheRock `gfx103X-all` packages are nightly builds, not a supported release. When we read the index (26 Dec 2026), the newest build was `7.14.0a20260612`: the Linux gfx103X nightlies have been paused since June 2026, and the pull request to turn them back on ([TheRock #5719](https://github.com/ROCm/TheRock/pull/5719)) was still open and waiting for a rebase.
 - `HSA_OVERRIDE_GFX_VERSION` has no effect on Windows. AMD does not plan to add an equivalent and is working on native support instead ([TheRock #1719](https://github.com/ROCm/TheRock/issues/1719)).
 
 ## 4. Setup
@@ -200,7 +201,7 @@ Ollama v0.40.26 through its API (`/api/generate`, 618-token prompt, 128 generate
 
 What this means for a small model on an RX 6700 XT: Vulkan gives the fastest generation, the native gfx1031 ROCm build the fastest prompt processing, and the difference is within about 10%. Vulkan needs no ROCm at all.
 
-For comparison (not our measurement): the llama.cpp Vulkan scoreboard lists another RX 6700 XT at 1051 pp512 and 83.9 tg128 on the same model ([discussion #10879](https://github.com/ggml-org/llama.cpp/discussions/10879)). The ROCm/HIP scoreboard ([#15021](https://github.com/ggml-org/llama.cpp/discussions/15021)) had no gfx1031 entry when we read it.
+For comparison (not our measurement): the llama.cpp Vulkan scoreboard lists another RX 6700 XT at 1051 pp512 and 83.9 tg128 on the same model ([discussion #10879](https://github.com/ggml-org/llama.cpp/discussions/10879)). The ROCm/HIP scoreboard ([#15021](https://github.com/ggml-org/llama.cpp/discussions/15021)) had no gfx1031 row when we read it, but a comment there from 3 Nov 2026 reports an RX 6700 XT built natively for gfx1031 with Fedora's ROCm 6.4.4 packages: 1239 pp512 / 70.3 tg128 without flash attention, 1419 pp512 with it. We have not verified that setup.
 
 ## 7. Contributing results
 
