@@ -222,4 +222,5 @@ Planned: `scripts/rdna2-bench.sh`, which runs that benchmark on both Vulkan and 
 
 ## License
 
-To be decided (suggestion: CC BY 4.0 for the text, MIT for the scripts).
+- The guide text (this README and other documentation) is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- The scripts in `scripts/` are licensed under the MIT License, see [LICENSE](LICENSE).
